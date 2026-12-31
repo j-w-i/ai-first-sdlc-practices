@@ -23,9 +23,12 @@ permissions:
   checks: write
 
 jobs:
+  # Jobs that use Python 3.9 are pinned to ubuntu-24.04: setup-python has no
+  # 3.9 build for Ubuntu 26.04, which ubuntu-latest now points to.
+
   # Job 1: Core SDLC Compliance
   sdlc-validation:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: SDLC Compliance Check
 
     steps:
@@ -98,7 +101,7 @@ jobs:
 
   # Job 2: Code Quality
   code-quality:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: Code Quality Analysis
 
     steps:
@@ -124,7 +127,7 @@ jobs:
 
   # Job 3: Framework Tool Testing (Python matrix)
   test-framework-tools:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: Framework Tools (Python ${{ matrix.python-version }})
     strategy:
       matrix:
@@ -152,7 +155,7 @@ jobs:
 
   # Job 4: KB Compliance (dogfood gate)
   kb-compliance:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: KB Compliance
 
     steps:
@@ -195,7 +198,7 @@ jobs:
   # Job 5: Test suite (pytest) on Python 3.9 and 3.11-3.13 (3.9 is the
   # repo-wide floor; the suite passes on it)
   tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: Tests (Python ${{ matrix.python-version }})
     timeout-minutes: 10
     permissions:
